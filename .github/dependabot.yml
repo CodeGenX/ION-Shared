@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Keeps the actions the workflows use, pinned by commit, up to date.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  # Keeps the help kit's locked packages up to date.
+  - package-ecosystem: uv
+    directory: /help-kit
+    schedule:
+      interval: weekly

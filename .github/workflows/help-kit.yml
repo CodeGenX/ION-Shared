@@ -1,0 +1,40 @@
+name: help-kit
+
+on:
+  push:
+    paths:
+      - "help-kit/**"
+      - ".github/workflows/help-kit.yml"
+  pull_request:
+    paths:
+      - "help-kit/**"
+      - ".github/workflows/help-kit.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: help-kit-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    # GitHub's hosted runner. This repo is public: never a self-hosted runner.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: help-kit
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # release 7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # release 10.4.2
+        with:
+          version: "0.14.0"
+      - name: Install
+        run: uv sync --locked
+      - name: Test
+        run: uv run pytest
+      - name: Build the package
+        run: uv build

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/CodeGenX/ION-Shared/blob/main/help-kit/src/shared_help_kit/front-matter.schema.json",
+  "title": "Help page front matter",
+  "description": "The fields at the top of every help page, as they are read from YAML. A product may add fields of its own; the kit checks only the ones named here.",
+  "type": "object",
+  "required": ["title", "summary", "kind", "audience", "status", "updated"],
+  "properties": {
+    "title": {
+      "description": "The page's name on the site, in plain words.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "examples": ["Time to first reply"]
+    },
+    "summary": {
+      "description": "One sentence, shown in search results and section lists.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "examples": ["How long a customer waits before someone answers"]
+    },
+    "kind": {
+      "description": "The kind of page. It decides the sections the page must have.",
+      "type": "string",
+      "enum": ["insight-guide", "key-idea", "how-to", "reference"]
+    },
+    "audience": {
+      "description": "Who the page is written for: one value, several separated by commas, or a list.",
+      "type": ["string", "array"],
+      "minLength": 1,
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1},
+      "examples": ["managers, team leads"]
+    },
+    "status": {
+      "description": "draft until what the page describes has shipped and someone who uses it has read the page, then active.",
+      "type": "string",
+      "enum": ["draft", "active"]
+    },
+    "updated": {
+      "description": "The day the page last changed, as text: year-month-day inside double quotes. Without the quotes YAML reads a date, not text.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\\s\\S])",
+      "examples": ["2030-01-31"]
+    },
+    "appears_in": {
+      "description": "The reports and pages that show the measure or rely on the idea.",
+      "type": ["string", "array"],
+      "minLength": 1,
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1},
+      "examples": ["weekly summary"]
+    },
+    "since": {
+      "description": "The first release that has it, as text.",
+      "type": "string",
+      "minLength": 1,
+      "examples": ["release 4"]
+    },
+    "related": {
+      "description": "The other help pages this one relies on, as paths from this page: separated by commas, or as a list.",
+      "type": ["string", "array"],
+      "minLength": 1,
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1},
+      "examples": ["../ideas/working-hours.md, open-orders.md"]
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"kind": {"const": "insight-guide"}}, "required": ["kind"]},
+      "then": {"required": ["appears_in", "since"]}
+    }
+  ]
+}

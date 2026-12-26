@@ -1,0 +1,3 @@
+# Each capability's folder has a named owner, and so do the workflows.
+/help-kit/ @CodeGenX
+/.github/ @CodeGenX
